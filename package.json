@@ -1,0 +1,29 @@
+{
+  "name": "la-mesa",
+  "private": true,
+  "version": "1.1.1",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "test:responsive": "node responsive.mjs",
+    "build": "tsc --noEmit && vite build",
+    "test": "node node_modules/@bysilvaart/sulbaran-ui/scripts/check-ui.mjs src && node --test motor.test.mjs && node cierre.mjs && node check.mjs && node regresion.mjs"
+  },
+  "dependencies": {
+    "@bysilvaart/sulbaran-ui": "file:vendor/bysilvaart-sulbaran-ui-0.16.0.tgz",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@mui/material": "9.6.0",
+    "@solar-icons/react": "2.8.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "playwright": "1.58.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  }
+}
