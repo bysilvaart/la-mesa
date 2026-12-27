@@ -72,8 +72,8 @@ function Editor({item,p,bill,close,commit}:{item?:Item,p:number,bill:Bill,close:
       <div><div className="line"><strong>Dividir entre</strong><Button onClick={()=>{resetInput(r=>r+1);update(bill.count)}}>Todos ({bill.count})</Button></div>
       <Stepper key={revision} label="Personas que comparten" value={parts} min={2} max={bill.count} set={update}/></div>
       {validMoney(cost)&&cost>=parts&&<div className="tint" role="status">
-       {covers?<>Por ahora cubrirás <b>{money(ownShare+pending)}</b> · Tu parte {money(ownShare)} + cuotas pendientes {money(pending)}.</>
-        :<>Tu parte es <b>{money(ownShare)}</b>{pending>0&&<> · Cuotas pendientes {money(pending)}</>}</>}
+       {covers?<>Por ahora cubrirás <b>{money(ownShare+pending)}</b> ({money(ownShare)} de tu parte y {money(pending)} en cuotas pendientes).</>
+        :<>Tu parte es <b>{money(ownShare)}</b>{pending>0&&<>. Quedan {money(pending)} por asignar</>}</>}
       </div>}
       {(parts<bill.count||people.length<parts)&&<div><strong>Participantes ({people.length} de {parts})</strong>
        <div className="participants">{numbers(bill.count).map(i=><FormControlLabel key={i} control={<Checkbox checked={people.includes(i)} disabled={i===p||(!people.includes(i)&&people.length>=parts)} onChange={()=>select(people.includes(i)?people.filter(x=>x!==i):[...people,i])}/>} label={who(i)}/>)}</div>
@@ -162,7 +162,7 @@ export function Turn({bill,p,go,home,paid,advance}:TurnProps){
    <div className="line"><h1 tabIndex={-1}>{who(p)}</h1>{count>5&&<label className="jump">
     Ir a<I.AltArrowDown size={16}/>
     <select aria-label="Ir a persona" value={p} onChange={e=>jump(Number(e.target.value))}>
-     {numbers(count).map(n=><option key={n} value={n}>{who(n)}{paid[n]?' · Pagado':''}</option>)}
+     {numbers(count).map(n=><option key={n} value={n}>{who(n)}{paid[n]?' (Pagado)':''}</option>)}
     </select>
    </label>}</div>
    <div className="tabs" role="group" ref={tabs} aria-label="Personas">
@@ -172,7 +172,7 @@ export function Turn({bill,p,go,home,paid,advance}:TurnProps){
      const status=confirmed?'Pagado':active?'Calculando pago':'Pendiente'
      return <Button key={n} aria-pressed={active} aria-label={who(n)}
       aria-description={status} aria-current={active?'step':undefined}
-      title={who(n)+' · '+status} data-paid={confirmed} onClick={()=>jump(n)}>
+      title={who(n)+' ('+status+')'} data-paid={confirmed} onClick={()=>jump(n)}>
       <span aria-hidden="true" className="tabMark">
        {confirmed?<I.CheckCircle size={18}/>:active?<I.Pen2 size={16}/>:<span className="unpaidMark"/>}
       </span>
@@ -183,7 +183,7 @@ export function Turn({bill,p,go,home,paid,advance}:TurnProps){
    {pending.length>0&&<div className="pending"><h2>Cuotas pendientes</h2>
     {pending.map(item=>{
      const k=items.indexOf(item), joined=item.people.includes(p)
-     return <div className="item" key={k}><div><b>{item.name}</b><small>Faltan {item.parts-item.people.length} de {item.parts} · {money(reserve(item))}</small></div>
+     return <div className="item" key={k}><div><b>{item.name}</b><small>{money(reserve(item))} por asignar ({item.parts-item.people.length} de {item.parts} cuotas)</small></div>
      {joined?<Button onClick={()=>edit(k)}>Asignar</Button>:<Button variant="outlined" onClick={()=>replace(k,take(item,p))}>Sumar {money(share(item,item.people.length))}</Button>}</div>
     })}
    </div>}
