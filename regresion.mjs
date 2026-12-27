@@ -212,7 +212,7 @@ try{
   await click('Ver pagos')
   assert.deepEqual((await state()).paid,[3300,3300,3300])
   assert.equal(await page.locator('.paidSummary').count(),3)
-  console.log(width,'C7–C15 OK · pagos al avanzar y cerrar, navegación, edición y recarga')
+  console.log(width,'C7–C15 OK (pagos al avanzar y cerrar, navegación, edición y recarga)')
   await page.close()
  }
  assert.deepEqual(errors,[])

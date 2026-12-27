@@ -15,7 +15,11 @@ type ResultProps={bill:Bill,back:(p:number)=>void,home:()=>void,reset:()=>void,p
 function Result({bill,back,home,reset,paid}:ResultProps){
  const [copy,set]=useState('')
  const calc=calculate(bill,true)
- const message=['La Mesa · Total '+money(calc.total)+' con '+pct(bill.rate)+' de propina',...calc.rows.map((r,i)=>who(i)+' · '+money(r.pay)+' (consumo '+money(r.gross)+' + propina '+money(r.tip)+')')].join('\n')
+ const message=[
+  'La Mesa',
+  'Total '+money(calc.total)+' con '+pct(bill.rate)+' de propina',
+  ...calc.rows.map((r,i)=>who(i)+' → '+money(r.pay)+' (consumo '+money(r.gross)+' + propina '+money(r.tip)+')')
+ ].join('\n')
  async function copyAll(){
   try{await navigator.clipboard.writeText(message);set('ok')}catch{set('manual')}
  }
@@ -87,12 +91,12 @@ function App(){
   <Dialog open={dialog==='help'} onClose={()=>open(null)} maxWidth="xs" fullWidth aria-labelledby="help">
    <DialogTitle id="help">Cómo funciona<IconButton aria-label="Cerrar ayuda" onClick={()=>open(null)}><I.Close/></IconButton></DialogTitle>
    <DialogContent>
-    <p><b>Boleta</b> · Ingresa el total sin propina.</p>
-    <p><b>Gastos compartidos</b> · Ingresa el precio completo y elige «Dividir gasto». Puedes asignar las cuotas ahora o en cada turno.</p>
-    <p><b>Última persona</b> · Cubre las cuotas pendientes y el saldo restante. Al cambiar un turno anterior, su pago se actualiza.</p>
-    <p><b>Pagos</b> · «Siguiente persona» y «Ver pagos» registran el pago actual. Usa las pestañas para revisar otros turnos.</p>
+    <p>Ingresa el <b>total de la boleta</b> sin propina.</p>
+    <p>Para <b>compartir un gasto</b>, ingresa el precio completo y elige «Dividir gasto». Puedes asignar las cuotas ahora o en cada turno.</p>
+    <p>La <b>última persona</b> cubre las cuotas pendientes y el saldo restante. Si editas un turno anterior, su pago se actualiza.</p>
+    <p>Al pulsar <b>«Siguiente persona»</b> o <b>«Ver pagos»</b> registras el pago actual. Usa las pestañas para revisar otros turnos.</p>
     <small>La cuenta se guarda en este navegador. «Nueva cuenta» elimina el reparto actual.</small>
-    <small>Solar Icons · <a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noreferrer">480 Design</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></small>
+    <small>Solar Icons de <a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noreferrer">480 Design</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>)</small>
    </DialogContent>
   </Dialog>
   <Dialog open={dialog==='reset'} onClose={()=>open(null)} aria-labelledby="reset">
